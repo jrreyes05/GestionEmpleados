@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:GestionEmpleados.Converters"
+             x:Class="GestionEmpleados.Pages.MainPage"
+             Title="Gestión de Empleados">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:Base64ToImageConverter x:Key="Base64ToImageConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="10">
+
+        <!-- Botón para agregar nuevo empleado -->
+        <Button Grid.Row="0"
+                Text="➕ Agregar Nuevo Empleado"
+                Clicked="OnAgregarEmpleadoClicked"
+                BackgroundColor="#4CAF50"
+                TextColor="White"
+                FontSize="16"
+                Margin="0,0,0,10"
+                CornerRadius="8"/>
+
+        <!-- ListView de empleados -->
+        <RefreshView Grid.Row="1" 
+                     x:Name="refreshView"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+
+            <CollectionView x:Name="empleadosCollectionView"
+                           SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="5" 
+                               Padding="10" 
+                               BackgroundColor="White"
+                               BorderColor="#E0E0E0"
+                               CornerRadius="10"
+                               HasShadow="True">
+
+                            <Grid ColumnDefinitions="80,*" ColumnSpacing="15">
+
+                                <!-- Foto del empleado -->
+                                <Frame Grid.Column="0"
+                                       Padding="0"
+                                       CornerRadius="40"
+                                       HeightRequest="80"
+                                       WidthRequest="80"
+                                       IsClippedToBounds="True"
+                                       HasShadow="False"
+                                       BorderColor="#2196F3">
+
+                                    <Image Aspect="AspectFill"
+                                           Source="{Binding Foto, Converter={StaticResource Base64ToImageConverter}}"/>
+                                </Frame>
+
+                                <!-- Información del empleado -->
+                                <!-- Información del empleado -->
+                                <VerticalStackLayout Grid.Column="1" 
+                    Spacing="5"
+                    VerticalOptions="Center">
+
+                                    <Label Text="{Binding Nombre}"
+           FontSize="18"
+           FontAttributes="Bold"
+           TextColor="#1976D2"/>
+
+                                    <Label TextColor="#43A047" FontSize="14">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="📋 " />
+                                                <Span Text="{Binding Puesto}" FontAttributes="Italic"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <Label TextColor="#E91E63" FontSize="13">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="📧 " />
+                                                <Span Text="{Binding Correo}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <Label TextColor="#FF6F00" FontSize="13">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="📅 " />
+                                                <Span Text="{Binding FechaIngresoFormateada}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- Mensaje cuando no hay empleados -->
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" 
+                                        VerticalOptions="Center"
+                                        Spacing="10">
+                        <Label Text="📋" 
+                               FontSize="60" 
+                               HorizontalOptions="Center"/>
+                        <Label Text="No hay empleados registrados" 
+                               FontSize="18"
+                               TextColor="#666666"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Toca el botón de arriba para agregar uno" 
+                               FontSize="14"
+                               TextColor="#999999"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

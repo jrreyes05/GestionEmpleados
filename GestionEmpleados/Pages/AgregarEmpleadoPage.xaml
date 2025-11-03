@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GestionEmpleados.Pages.AgregarEmpleadoPage"
+             Title="Agregar Empleado">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Título -->
+            <Label Text="Nuevo Empleado" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#2196F3"
+                   Margin="0,0,0,20"/>
+
+            <!-- Sección de Foto -->
+            <Frame Padding="10" 
+                   BackgroundColor="#F5F5F5"
+                   BorderColor="#E0E0E0"
+                   CornerRadius="10">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📷 Foto del Empleado" 
+                           FontSize="16" 
+                           FontAttributes="Bold"/>
+
+                    <Frame x:Name="fotoFrame"
+                           Padding="0"
+                           HeightRequest="150"
+                           WidthRequest="150"
+                           CornerRadius="75"
+                           IsClippedToBounds="True"
+                           HorizontalOptions="Center"
+                           BorderColor="#2196F3"
+                           BackgroundColor="#E3F2FD">
+
+                        <Image x:Name="fotoImage"
+                               Aspect="AspectFill"/>
+                    </Frame>
+
+                    <Button Text="Seleccionar Foto"
+                            Clicked="OnSeleccionarFotoClicked"
+                            BackgroundColor="#2196F3"
+                            TextColor="White"
+                            CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Nombre -->
+            <Frame Padding="10" 
+                   BackgroundColor="#F5F5F5"
+                   BorderColor="#E0E0E0"
+                   CornerRadius="10">
+                <VerticalStackLayout>
+                    <Label Text="👤 Nombre Completo" 
+                           FontSize="14" 
+                           TextColor="#666666"/>
+                    <Entry x:Name="nombreEntry"
+                           Placeholder="Ej: Juan Pérez García"
+                           PlaceholderColor="#999999"
+                           TextColor="#000000"
+                           FontSize="16"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Puesto -->
+            <Frame Padding="10" 
+                   BackgroundColor="#F5F5F5"
+                   BorderColor="#E0E0E0"
+                   CornerRadius="10">
+                <VerticalStackLayout>
+                    <Label Text="💼 Puesto" 
+                           FontSize="14" 
+                           TextColor="#666666"/>
+                    <Entry x:Name="puestoEntry"
+                           Placeholder="Ej: Desarrollador Senior"
+                           PlaceholderColor="#999999"
+                           TextColor="#000000"
+                           FontSize="16"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Correo -->
+            <Frame Padding="10" 
+                   BackgroundColor="#F5F5F5"
+                   BorderColor="#E0E0E0"
+                   CornerRadius="10">
+                <VerticalStackLayout>
+                    <Label Text="📧 Correo Electrónico" 
+                           FontSize="14" 
+                           TextColor="#666666"/>
+                    <Entry x:Name="correoEntry"
+                           Placeholder="ejemplo@empresa.com"
+                           Keyboard="Email"
+                           PlaceholderColor="#999999"
+                           TextColor="#000000"
+                           FontSize="16"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Fecha de Ingreso -->
+            <Frame Padding="10" 
+                   BackgroundColor="#F5F5F5"
+                   BorderColor="#E0E0E0"
+                   CornerRadius="10">
+                <VerticalStackLayout>
+                    <Label Text="📅 Fecha de Ingreso" 
+                           FontSize="14" 
+                           TextColor="#666666"/>
+                    <DatePicker x:Name="fechaIngresoDatePicker"
+                                Format="dd/MM/yyyy"
+                                TextColor="#000000"
+                                FontSize="16"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botones de acción -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,20,0,0">
+
+                <Button Grid.Column="0"
+                        Text="❌ Cancelar"
+                        Clicked="OnCancelarClicked"
+                        BackgroundColor="#F44336"
+                        TextColor="White"
+                        CornerRadius="8"
+                        FontSize="16"/>
+
+                <Button Grid.Column="1"
+                        Text="✅ Guardar"
+                        Clicked="OnGuardarClicked"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        CornerRadius="8"
+                        FontSize="16"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
